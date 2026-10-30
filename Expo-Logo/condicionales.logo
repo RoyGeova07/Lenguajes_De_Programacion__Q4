@@ -1,0 +1,69 @@
+; MAKE "A 4
+; MAKE "B 4
+
+
+; ifelse :A >:B[
+
+;     print [El valor de A es mayor que el valor de B]
+
+; ][
+
+;     ifelse :B > :A[
+
+;         print [El valor de B es mayor que el valor de A]
+
+;     ][
+
+;         print [son iguales ]
+
+;     ]
+
+; ]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+;oeoiigjorooioge greo 
+
+make "figura 6
+
+ifelse :figura = 3[
+
+    repeat 3[
+
+        fd 100
+        rt 120
+
+    ]
+
+][
+
+    ifelse :figura =4 [
+
+        REPEAT 4[
+
+            fd 100
+            rt 90
+
+        ]
+
+    ][
+
+        print [figura no disponible]
+
+    ]
+
+]
+
+

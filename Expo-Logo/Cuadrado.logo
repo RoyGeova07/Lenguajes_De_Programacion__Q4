@@ -1,0 +1,17 @@
+TO CUADRADO
+
+    REPEAT 4[
+
+        FORWARD 100
+        RIGHT 90
+
+    ]
+
+END
+
+
+cuadrado
+LEFT 45
+cuadrado
+RIGHT 34
+cuadrado

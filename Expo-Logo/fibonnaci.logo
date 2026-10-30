@@ -1,0 +1,26 @@
+
+
+
+MAKE "a 0
+MAKE "b 1
+
+
+PRINT :a
+PRINT :b
+
+REPEAT 10[
+    
+    MAKE "siguiente :a + :b
+    PRINT :siguiente 
+    MAKE "a :b
+    MAKE "b :siguiente
+    
+]
+
+
+
+
+
+
+
+
