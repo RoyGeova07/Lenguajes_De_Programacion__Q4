@@ -11,7 +11,7 @@ bool Lexer::es_Identicador(const string &str)
     {
 
         unsigned char c=static_cast<unsigned char>(caracter);
-        if(!isalpha(c)&&c!='_')
+        if(!isalnum(c)&&c!='_')
             return false;
 
     }

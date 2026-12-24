@@ -58,15 +58,38 @@ string formatearValor(const Token &t)
     return t.valor;
 }
 
-int main(int argc, char* argv[])
+// Quita los espacios del inicio y del final. Tambien quita las comillas que
+// pone Windows cuando se copia una ruta con "Copiar como ruta de acceso".
+string recortar(string texto)
 {
-    string rutaArchivo = (argc > 1) ? argv[1] : "ejercicios/2.jl";
+    const string espacios = " \t\r\n";
+
+    size_t inicio = texto.find_first_not_of(espacios);
+    if(inicio == string::npos)
+        return "";
+
+    size_t fin = texto.find_last_not_of(espacios);
+    texto = texto.substr(inicio, fin - inicio + 1);
+
+    if(texto.size() >= 2 &&
+       ((texto.front() == '"' && texto.back() == '"') ||
+        (texto.front() == '\'' && texto.back() == '\'')))
+    {
+        texto = texto.substr(1, texto.size() - 2);
+    }
+    return texto;
+}
+
+// Hace todo el trabajo para UN archivo: lo lee, lo tokeniza (lexer),
+// muestra la tabla de tokens y lo parsea (parser).
+void analizarArchivo(const string &rutaArchivo)
+{
     ifstream archivo(rutaArchivo);
 
     if(!archivo.is_open())
     {
         cerr << "Error: No se pudo abrir el archivo '" << rutaArchivo << "'." << endl;
-        return 1;
+        return;
     }
 
     stringstream buffer;
@@ -122,11 +145,87 @@ int main(int argc, char* argv[])
 
     Token consumido = parser.getNextToken();
     Token siguiente = parser.getToken();
+    Token consumido2 = parser.getNextToken();
+    Token siguiente2 = parser.getToken();
+
     cout << "[getNextToken()]      -> " << nombreToken(consumido.tipo)
          << " (" << formatearValor(consumido) << ") [consumido]\n";
     cout << "[getToken() despues]  -> " << nombreToken(siguiente.tipo)
-         << " (" << formatearValor(siguiente) << ") [ya avanzo]\n\n";
+         << " * " << formatearValor(siguiente) << " * [ya avanzo]\n\n";
 
 
+    cout << "[getNextToken()]      -> " << nombreToken(consumido2.tipo)
+         << " (" << formatearValor(consumido2) << ") [consumido 3]\n";
+    cout << "[getToken() despues]  -> " << nombreToken(siguiente2.tipo)
+        << " * " << formatearValor(siguiente2) << " * [ya avanzo por 3 vez]\n\n";
+
+
+
+
+    //USO DEL PARSER================================
+    Parser parser_completo(tokens);
+    cout << "===============================================\n";
+    cout << "              ANALIZADOR SINTACTICO            \n";
+    cout << "===============================================\n";
+
+    if(parser_completo.parse_Program()){
+
+        cout << "Analisis sintactico correcto\n";
+    }else{
+        cout << "Analisis sintactico con errores\n";
+    }
+}
+
+void mostrarMenu()
+{
+    cout << "\n===============================================\n";
+    cout << "        LEXER Y PARSER - JULIA (SUBCONJUNTO)    \n";
+    cout << "===============================================\n";
+    cout << "  1. Agregar nombre de archivo para tokenizar y parsear\n";
+    cout << "  2. Salir\n";
+    cout << "===============================================\n";
+    cout << "Elige una opcion: ";
+}
+
+int main()
+{
+    string opcion;
+
+    while(true)
+    {
+        mostrarMenu();
+
+        //si se cierra la entrada (Ctrl+Z / Ctrl+D) se sale en vez de ciclar para siempre
+        if(!getline(cin, opcion))
+            break;
+        opcion = recortar(opcion);
+
+        if(opcion == "1")
+        {
+            cout << "Nombre del archivo (ej: ejercicios/1.jl): ";
+
+            string ruta;
+            if(!getline(cin, ruta))
+                break;
+            ruta = recortar(ruta);
+
+            if(ruta.empty())
+            {
+                cout << "No escribiste ningun nombre de archivo.\n";
+                continue;
+            }
+            analizarArchivo(ruta);
+
+        }else if(opcion == "2"){
+
+            cout << "Saliendo del programa...\n";
+            break;
+
+        }else{
+
+            cout << "Opcion no valida. Escribe 1 o 2.\n";
+
+        }
+    }
     return 0;
 }
